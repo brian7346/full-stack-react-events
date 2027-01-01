@@ -14,6 +14,7 @@ interface AuthState {
   login: (data: LoginInput) => Promise<void>;
   register: (data: RegisterInput) => Promise<void>;
   restore: () => Promise<void>;
+  logout: () => void;
 }
 
 export const useAuth = create<AuthState>((set) => {
@@ -36,6 +37,10 @@ export const useAuth = create<AuthState>((set) => {
       } finally {
         set({ ready: true });
       }
+    },
+    logout: () => {
+      localStorage.removeItem('token');
+      set({ user: null });
     },
   };
 });
