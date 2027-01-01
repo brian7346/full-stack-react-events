@@ -1,6 +1,7 @@
 import { Alert, Descriptions, Spin, Typography } from 'antd';
 import { useParams } from 'react-router-dom';
 import { eventsApi } from '../api/events';
+import { JoinButton } from '../components/JoinButton';
 import { formatDate } from '../dates';
 import { useLoad } from '../hooks/useLoad';
 
@@ -23,6 +24,7 @@ export function EventPage() {
           { key: 'description', label: 'Описание', children: event.description },
         ]}
       />
+      <JoinButton eventId={event.id} />
     </>
   );
 }
