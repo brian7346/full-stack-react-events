@@ -14,6 +14,12 @@ export async function participantRoutes(app: FastifyInstance) {
     const userId = request.user.id;
 
     if (event.ownerId === userId) throw new HttpError(400, 'Это ваше событие');
+    if (await participants.existsBy({ eventId: event.id, userId })) {
+      throw new HttpError(409, 'Вы уже участвуете');
+    }
+    if ((await participants.countBy({ eventId: event.id })) >= event.capacity) {
+      throw new HttpError(409, 'Свободных мест нет');
+    }
 
     await participants.insert({ eventId: event.id, userId });
     return reply.code(201).send({ message: 'Вы участвуете' });
