@@ -3,6 +3,7 @@ import Fastify from 'fastify';
 import { ZodError } from 'zod';
 import { authRoutes } from './auth/routes';
 import { db, users } from './db';
+import { eventRoutes } from './events/routes';
 
 export async function createApp() {
   await db.initialize();
@@ -30,6 +31,7 @@ export async function createApp() {
     secret: process.env.JWT_SECRET ?? 'dev-secret-only-for-learning',
   });
   await app.register(authRoutes, { prefix: '/api/auth' });
+  await app.register(eventRoutes, { prefix: '/api/events' });
 
   return app;
 }
