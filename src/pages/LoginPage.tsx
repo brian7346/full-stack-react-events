@@ -1,8 +1,14 @@
 import { Button, Form, Input, Typography } from 'antd';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { authApi, type LoginInput } from '../api/auth';
 
 export function LoginPage() {
-  const submit = (data: { email: string; password: string }) => console.log(data);
+  const navigate = useNavigate();
+
+  const submit = async (data: LoginInput) => {
+    await authApi.login(data);
+    navigate('/');
+  };
 
   return (
     <>
