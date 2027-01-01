@@ -3,7 +3,9 @@ import Fastify from 'fastify';
 export async function createApp() {
   const app = Fastify();
 
-  // Здесь появятся маршруты.
+  app.get('/api/health', async () => {
+    return { ok: true };
+  });
 
   return app;
 }
