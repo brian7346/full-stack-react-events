@@ -1,15 +1,17 @@
 import { Alert, Button, Form, Input, Typography } from 'antd';
 import { Link, useNavigate } from 'react-router-dom';
-import { authApi, type LoginInput } from '../api/auth';
+import type { LoginInput } from '../api/auth';
 import { useAction } from '../hooks/useAction';
+import { useAuth } from '../stores/auth';
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const login = useAuth((state) => state.login);
   const { run, busy, error } = useAction();
 
   const submit = (data: LoginInput) =>
     run(async () => {
-      await authApi.login(data);
+      await login(data);
       navigate('/');
     });
 
