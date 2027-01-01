@@ -29,4 +29,10 @@ export async function eventRoutes(app: FastifyInstance) {
     const changes = eventSchema.partial().parse(request.body);
     return events.save({ ...event, ...changes });
   });
+
+  app.delete<WithId>('/:id', async (request, reply) => {
+    const event = await findOwnEvent(request.params.id, request.user.id);
+    await events.delete(event.id);
+    return reply.code(204).send();
+  });
 }
