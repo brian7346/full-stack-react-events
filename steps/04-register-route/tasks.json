@@ -1,0 +1,27 @@
+[
+  {
+    "text": "Сделайте `POST /api/auth/register`: ответ 201 и `{ user: { email, name } }`",
+    "hint": "Внутри плагина адрес короткий, `/register`. Начало `/api/auth` добавит `prefix`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "reg-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "has": {
+            "user": {
+              "email": "reg-{{rand}}@test.ru",
+              "name": "Анна"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

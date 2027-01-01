@@ -1,0 +1,43 @@
+[
+  {
+    "text": "Соберите форму регистрации с полями `name`, `email` и `password`",
+    "hint": "Скопируйте форму входа, добавьте поле и поменяйте правила.",
+    "check": {
+      "type": "page",
+      "path": "/register",
+      "acts": [
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "main",
+          "text": "Имя — от 2 символов"
+        },
+        {
+          "see": "main",
+          "text": "Введите почту"
+        },
+        {
+          "see": "main",
+          "text": "Пароль — от 8 символов"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "gone": "main form",
+          "text": "Пароль — от 8 символов"
+        },
+        {
+          "fill": "#name",
+          "value": "Анна"
+        },
+        {
+          "gone": "main form",
+          "text": "Имя — от 2 символов"
+        }
+      ]
+    }
+  }
+]

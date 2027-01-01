@@ -1,0 +1,37 @@
+[
+  {
+    "text": "На плохие данные отвечайте 400 с понятным `message`",
+    "hint": "Обработчик должен стоять выше `app.register(authRoutes, …)`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "er-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "123"
+          },
+          "status": 400,
+          "has": {
+            "message": "Пароль — от 8 символов"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "не почта",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 400,
+          "has": {
+            "message": "Некорректная почта"
+          }
+        }
+      ]
+    }
+  }
+]

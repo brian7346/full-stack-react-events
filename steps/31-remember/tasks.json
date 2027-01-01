@@ -1,0 +1,49 @@
+[
+  {
+    "text": "После перезагрузки оставляйте человека вошедшим",
+    "hint": "Имя не вернулось? Посмотрите по порядку: сохранился ли токен, ушёл ли заголовок, вызван ли `restore`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "rm-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "rm-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "h1",
+          "text": "Все события"
+        },
+        {
+          "goto": "/"
+        },
+        {
+          "see": "header",
+          "text": "Анна"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "text": "Сделайте `GET /api/auth/me`: с токеном `{ user }`, без него 401",
+    "hint": "Ищем так же, как по почте: `users.findOneBy({ id: request.user.id })`. Хеш уберёт `toPublic`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "url": "/api/auth/me",
+          "status": 401
+        },
+        {
+          "url": "/api/auth/me",
+          "token": "fake",
+          "status": 401
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "me-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "url": "/api/auth/me",
+          "token": "{{token}}",
+          "status": 200,
+          "has": {
+            "user": {
+              "email": "me-{{rand}}@test.ru"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

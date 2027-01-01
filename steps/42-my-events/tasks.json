@@ -1,0 +1,186 @@
+[
+  {
+    "text": "Покажите на вкладке «Созданные» свои события",
+    "hint": "Ссылку «Мои события» добавьте в шапке внутрь `Space`, перед именем.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "mx-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Чужая {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "mc-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "mc-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "header a",
+          "text": "Мои события"
+        },
+        {
+          "see": "h1",
+          "text": "Мои события"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "gone": "main .ant-card",
+          "text": "Чужая {{rand}}"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "Встреча {{rand}}"
+        }
+      ]
+    }
+  },
+  {
+    "text": "Покажите на вкладке «Участвую» события, куда человек записан",
+    "hint": "Второй список в `data` уже готов, фильтровать его не нужно.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "my-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "mj-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "guest": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{guest}}",
+          "status": 201
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "mj-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "header a",
+          "text": "Мои события"
+        },
+        {
+          "click": ".ant-tabs-tab-btn",
+          "text": "Участвую"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "Встреча {{rand}}"
+        }
+      ]
+    }
+  }
+]

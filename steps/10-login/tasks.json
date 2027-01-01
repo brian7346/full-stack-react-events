@@ -1,0 +1,87 @@
+[
+  {
+    "text": "Сделайте `POST /api/auth/login` с ответом `{ user, token }`",
+    "hint": "Сначала `users.findOneBy({ email })`, потом `bcrypt.compare`. Человека может не быть, проверьте это первым.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "log-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "t": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "log-{{rand}}@test.ru",
+            "password": "secret-123"
+          },
+          "status": 200,
+          "has": {
+            "user": {
+              "email": "log-{{rand}}@test.ru"
+            }
+          },
+          "save": {
+            "token": "token"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "text": "На чужую почту и неверный пароль отвечайте 401 одинаково",
+    "hint": "Оба случая умещаются в один `if` через `||`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "bad-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "t": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "bad-{{rand}}@test.ru",
+            "password": "other-123"
+          },
+          "status": 401,
+          "has": {
+            "message": "Неверная почта или пароль"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "nobody-{{rand}}@test.ru",
+            "password": "secret-123"
+          },
+          "status": 401,
+          "has": {
+            "message": "Неверная почта или пароль"
+          }
+        }
+      ]
+    }
+  }
+]

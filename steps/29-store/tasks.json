@@ -1,0 +1,46 @@
+[
+  {
+    "text": "После входа покажите в шапке имя вместо «Войти»",
+    "hint": "В шапке: `{user ? <span>{user.name}</span> : <Link to=\"/login\">Войти</Link>}`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "st-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "st-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "header",
+          "text": "Анна"
+        },
+        {
+          "gone": "header a",
+          "text": "Войти"
+        }
+      ]
+    }
+  }
+]

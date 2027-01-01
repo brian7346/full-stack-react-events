@@ -1,0 +1,64 @@
+[
+  {
+    "text": "Сделайте `GET /api/events/:id`, а если события нет, отвечайте 404",
+    "hint": "Сама функция `findEvent` бросает `HttpError`, в маршруте её достаточно вызвать.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "one-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "url": "/api/events/{{id}}",
+          "token": "{{token}}",
+          "status": 200,
+          "has": {
+            "title": "Встреча {{rand}}"
+          }
+        },
+        {
+          "url": "/api/events/99999999",
+          "token": "{{token}}",
+          "status": 404,
+          "has": {
+            "message": "Такого события нет"
+          }
+        },
+        {
+          "url": "/api/events/abc",
+          "token": "{{token}}",
+          "status": 404,
+          "has": {
+            "message": "Такого события нет"
+          }
+        }
+      ]
+    }
+  }
+]

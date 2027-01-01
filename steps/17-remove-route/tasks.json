@@ -1,0 +1,70 @@
+[
+  {
+    "text": "Сделайте `DELETE /api/events/:id` с ответом 204, только для хозяина",
+    "hint": "Три строки: найти своё событие, удалить, ответить. Не забудьте `reply` вторым параметром.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ro-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "rx-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "other": "token"
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/events/{{id}}",
+          "token": "{{other}}",
+          "status": 403
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/events/{{id}}",
+          "token": "{{owner}}",
+          "status": 204
+        },
+        {
+          "url": "/api/events/{{id}}",
+          "token": "{{owner}}",
+          "status": 404
+        }
+      ]
+    }
+  }
+]

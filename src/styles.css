@@ -1,0 +1,28 @@
+/* Внешний вид берём у Ant Design. Здесь только расположение шапки и страницы. */
+
+body {
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+}
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page > * {
+  margin-bottom: 16px;
+}
+
+#root > .ant-layout {
+  min-height: 100vh;
+}

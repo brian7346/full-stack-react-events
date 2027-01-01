@@ -1,0 +1,122 @@
+[
+  {
+    "text": "Сделайте `PATCH /api/events/:id`, который меняет только присланные поля",
+    "hint": "`event` даст `findOwnEvent(request.params.id, request.user.id)`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ed-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/api/events/{{id}}",
+          "token": "{{token}}",
+          "body": {
+            "capacity": 25
+          },
+          "status": 200,
+          "has": {
+            "title": "Встреча {{rand}}",
+            "capacity": 25
+          }
+        },
+        {
+          "url": "/api/events/{{id}}",
+          "token": "{{token}}",
+          "status": 200,
+          "has": {
+            "title": "Встреча {{rand}}",
+            "capacity": 25
+          }
+        }
+      ]
+    }
+  },
+  {
+    "text": "Чужое событие править не давайте: 403",
+    "hint": "Сравниваем `event.ownerId` с номером из токена.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ow-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ot-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "other": "token"
+          }
+        },
+        {
+          "method": "PATCH",
+          "url": "/api/events/{{id}}",
+          "token": "{{other}}",
+          "body": {
+            "capacity": 1
+          },
+          "status": 403
+        }
+      ]
+    }
+  }
+]

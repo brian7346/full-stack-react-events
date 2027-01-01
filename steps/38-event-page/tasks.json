@@ -1,0 +1,125 @@
+[
+  {
+    "text": "Откройте из карточки страницу с датой, адресом, местами и описанием",
+    "hint": "Адрес ссылки собираем так: `/events/${event.id}`, в обратных кавычках.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ep-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T10:30:00.000Z",
+            "capacity": 37
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "ep-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "main .ant-card a",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "see": "h1",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "see": "main",
+          "text": "20 мая 2030"
+        },
+        {
+          "see": "main",
+          "text": "Казань, Баумана, 1"
+        },
+        {
+          "see": "main",
+          "text": "Поговорим о React"
+        },
+        {
+          "see": "main",
+          "text": "37"
+        }
+      ]
+    }
+  },
+  {
+    "text": "Для несуществующего события покажите ответ сервера",
+    "hint": "Строка с `error` стоит раньше строки со `Spin`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "en-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "en-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "h1",
+          "text": "Все события"
+        },
+        {
+          "goto": "/events/99999999"
+        },
+        {
+          "see": "main [role=alert]",
+          "text": "Такого события нет"
+        }
+      ]
+    }
+  }
+]

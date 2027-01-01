@@ -1,0 +1,18 @@
+[
+  {
+    "text": "Добавьте `GET /api/health` с ответом `{ ok: true }`",
+    "hint": "Маршрут пишут внутри `createApp`, до `return app`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "url": "/api/health",
+          "status": 200,
+          "has": {
+            "ok": true
+          }
+        }
+      ]
+    }
+  }
+]

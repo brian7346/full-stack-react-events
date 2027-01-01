@@ -1,0 +1,183 @@
+[
+  {
+    "text": "Сделайте кнопку, которая меняется с «Участвовать» на «Не пойду» и обратно",
+    "hint": "Текст выбираем так: `{isJoined ? 'Не пойду' : 'Участвовать'}`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "jx-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "jb-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "jb-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "main .ant-card a",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "click": "main button",
+          "text": "Участвовать"
+        },
+        {
+          "see": "main button",
+          "text": "Не пойду"
+        },
+        {
+          "click": "main button",
+          "text": "Не пойду"
+        },
+        {
+          "see": "main button",
+          "text": "Участвовать"
+        }
+      ]
+    }
+  },
+  {
+    "text": "Если мест нет, покажите ответ сервера",
+    "hint": "Тот же `Alert`, что и в формах, с ошибкой из `useAction`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "jo-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 1
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "j1-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "first": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{first}}",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "jf-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "jf-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "main .ant-card a",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "click": "main button",
+          "text": "Участвовать"
+        },
+        {
+          "see": "main [role=alert]",
+          "text": "Свободных мест нет"
+        }
+      ]
+    }
+  }
+]

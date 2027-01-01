@@ -1,0 +1,79 @@
+[
+  {
+    "text": "Создавайте аккаунт и сразу открывайте главную с именем в шапке",
+    "hint": "Идите по порядку: сначала `authApi.register`, потом хранилище, потом страница. Образец — `LoginPage`.",
+    "check": {
+      "type": "page",
+      "path": "/register",
+      "acts": [
+        {
+          "fill": "#name",
+          "value": "Мария"
+        },
+        {
+          "fill": "#email",
+          "value": "rr-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "h1",
+          "text": "Все события"
+        },
+        {
+          "see": "header",
+          "text": "Мария"
+        }
+      ]
+    }
+  },
+  {
+    "text": "Если почта занята, покажите ответ сервера",
+    "hint": "Тот же `Alert` под формой, что и на входе.",
+    "check": {
+      "type": "page",
+      "path": "/register",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "rt-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#name",
+          "value": "Мария"
+        },
+        {
+          "fill": "#email",
+          "value": "rt-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "main [role=alert]",
+          "text": "Эта почта уже занята"
+        }
+      ]
+    }
+  }
+]

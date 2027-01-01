@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Покажите в карточке дату вида «20 мая 2030»",
+    "hint": "В карточке: `{formatDate(event.startsAt)}, {event.address}`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "dt-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T10:30:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "dt-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "20 мая 2030"
+        }
+      ]
+    }
+  }
+]

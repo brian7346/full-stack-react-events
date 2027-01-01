@@ -1,0 +1,71 @@
+[
+  {
+    "text": "Покажите события карточками с названием и адресом",
+    "hint": "Список в React — это `events.map(…)`. Карточки удобно сложить в `<Flex vertical gap=\"middle\">` из `antd`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "el-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "el-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "Казань, Баумана, 1"
+        }
+      ]
+    }
+  },
+  {
+    "text": "Для пустого списка напишите «Событий пока нет»",
+    "hint": "Проверьте `events.length === 0` в начале `EventList`.",
+    "check": {
+      "type": "code",
+      "path": "src/components/EventList.tsx",
+      "has": "Событий пока нет"
+    }
+  }
+]

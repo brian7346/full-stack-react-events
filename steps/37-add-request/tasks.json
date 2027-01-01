@@ -1,0 +1,77 @@
+[
+  {
+    "text": "Сохраняйте событие и возвращайтесь к списку, где оно уже есть",
+    "hint": "Отправку оберните в `run(async () => { … })`, а `busy` передайте форме.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ar-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "ar-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "main button",
+          "text": "Создать"
+        },
+        {
+          "fill": "#title",
+          "value": "Новая {{rand}}"
+        },
+        {
+          "fill": "#description",
+          "value": "Приходите"
+        },
+        {
+          "fill": "#address",
+          "value": "Омск, Ленина, 5"
+        },
+        {
+          "fill": "#startsAt",
+          "value": "2031-03-08T18:30"
+        },
+        {
+          "fill": "#capacity",
+          "value": "15"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "h1",
+          "text": "Все события"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "Новая {{rand}}"
+        },
+        {
+          "see": "main .ant-card",
+          "text": "8 марта 2031, 18:30"
+        }
+      ]
+    }
+  }
+]

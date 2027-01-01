@@ -1,0 +1,21 @@
+[
+  {
+    "text": "Подключите базу и добавьте в `/api/health` поле `users` с числом людей",
+    "hint": "`db` и `users` импортируем из `./db`. Без `await` перед `users.count()` вместо числа придёт пустой объект.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "url": "/api/health",
+          "status": 200,
+          "has": {
+            "ok": true
+          },
+          "save": {
+            "n": "users"
+          }
+        }
+      ]
+    }
+  }
+]

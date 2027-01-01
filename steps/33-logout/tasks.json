@@ -1,0 +1,61 @@
+[
+  {
+    "text": "По кнопке «Выйти» забывайте токен и человека",
+    "hint": "Не забудьте добавить `logout: () => void` в `AuthState`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "lo-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "lo-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "h1",
+          "text": "Все события"
+        },
+        {
+          "click": "header button",
+          "text": "Выйти"
+        },
+        {
+          "see": "h1",
+          "text": "Вход"
+        },
+        {
+          "see": "header a",
+          "text": "Войти"
+        },
+        {
+          "goto": "/"
+        },
+        {
+          "see": "h1",
+          "text": "Вход"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "text": "Сделайте `DELETE /api/events/:id/join` с ответом 204, место должно освободиться",
+    "hint": "Сначала `findEvent`, потом `participants.delete`, потом `reply.code(204).send()`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "lo-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 1
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "l1-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "first": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "l2-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "second": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{first}}",
+          "status": 201
+        },
+        {
+          "method": "DELETE",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{first}}",
+          "status": 204
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{second}}",
+          "status": 201
+        }
+      ]
+    }
+  }
+]

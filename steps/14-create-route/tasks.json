@@ -1,0 +1,128 @@
+[
+  {
+    "text": "Сделайте `POST /api/events`: ответ 201 и само событие",
+    "hint": "`const data = eventSchema.parse(request.body)`, дальше `save` и `reply.code(201).send(event)`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "cr-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10,
+            "ownerId": 999999
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          },
+          "has": {
+            "title": "Встреча {{rand}}",
+            "capacity": 10
+          }
+        },
+        {
+          "url": "/api/events",
+          "token": "{{token}}",
+          "status": 200,
+          "has": [
+            {
+              "title": "Встреча {{rand}}"
+            }
+          ],
+          "lacks": {
+            "ownerId": 999999
+          }
+        }
+      ]
+    }
+  },
+  {
+    "text": "Плохие данные не пускайте: 400 с объяснением",
+    "hint": "Если придёт 500, проверьте, что используете `eventSchema.parse`, а тексты ошибок стоят в схеме.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "cb-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": " ",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 10
+          },
+          "status": 400,
+          "has": {
+            "message": "Введите название"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "завтра",
+            "capacity": 10
+          },
+          "status": 400,
+          "has": {
+            "message": "Укажите дату и время"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 0
+          },
+          "status": 400,
+          "has": {
+            "message": "Нужно хотя бы одно место"
+          }
+        }
+      ]
+    }
+  }
+]

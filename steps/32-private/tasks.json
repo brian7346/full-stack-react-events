@@ -1,0 +1,67 @@
+[
+  {
+    "text": "Гостя с главной отправляйте на вход",
+    "hint": "`<Private />` вкладываем внутрь `<AppLayout />`, тогда шапка останется на месте.",
+    "check": {
+      "type": "page",
+      "path": "/",
+      "acts": [
+        {
+          "see": "h1",
+          "text": "Вход"
+        }
+      ]
+    }
+  },
+  {
+    "text": "Вошедшего после перезагрузки оставляйте на месте",
+    "hint": "Выбрасывает на вход? Проверьте, что строка с `ready` стоит до `Navigate`, а `ready` меняется в `finally`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "pr-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "pr-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "h1",
+          "text": "Все события"
+        },
+        {
+          "goto": "/"
+        },
+        {
+          "see": "h1",
+          "text": "Все события"
+        },
+        {
+          "see": "header",
+          "text": "Анна"
+        }
+      ]
+    }
+  }
+]

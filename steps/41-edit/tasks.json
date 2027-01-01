@@ -1,0 +1,89 @@
+[
+  {
+    "text": "Откройте по кнопке «Изменить» заполненную форму и сохраните правку",
+    "hint": "Форма пустая? Она читает `initialValues` один раз, поэтому сначала дождитесь события: `if (!event) return <Spin />`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ee-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{token}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T10:30:00.000Z",
+            "capacity": 10
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "ee-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "main .ant-card a",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "click": "main button",
+          "text": "Изменить"
+        },
+        {
+          "see": "h1",
+          "text": "Изменить событие"
+        },
+        {
+          "fill": "#address",
+          "value": "Тверь, Советская, 7"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "h1",
+          "text": "Встреча {{rand}}"
+        },
+        {
+          "see": "main",
+          "text": "Тверь, Советская, 7"
+        },
+        {
+          "see": "main",
+          "text": "Поговорим о React"
+        },
+        {
+          "see": "main",
+          "text": "20 мая 2030"
+        }
+      ]
+    }
+  }
+]

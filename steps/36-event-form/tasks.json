@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Откройте по кнопке «Создать» форму с пятью полями и ошибками",
+    "hint": "На главной: `<Button type=\"primary\" onClick={() => navigate('/events/new')}>`. В `busy` пока передайте `false`.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "before": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ef-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ],
+      "acts": [
+        {
+          "fill": "#email",
+          "value": "ef-{{rand}}@test.ru"
+        },
+        {
+          "fill": "#password",
+          "value": "secret-123"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "click": "main button",
+          "text": "Создать"
+        },
+        {
+          "see": "h1",
+          "text": "Новое событие"
+        },
+        {
+          "see": "#capacity"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "main",
+          "text": "Введите название"
+        },
+        {
+          "see": "main",
+          "text": "Добавьте описание"
+        },
+        {
+          "see": "main",
+          "text": "Укажите адрес"
+        },
+        {
+          "see": "main",
+          "text": "Укажите дату и время"
+        },
+        {
+          "see": "main",
+          "text": "Укажите, сколько мест"
+        },
+        {
+          "fill": "#title",
+          "value": "Встреча"
+        },
+        {
+          "gone": "main form",
+          "text": "Введите название"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Сохраните человека и верните `{ user: { id, email, name } }`",
+    "hint": "Пароль тоже достаньте из `registerSchema.parse(…)`. Перед `bcrypt.hash` нужен `await`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "hash-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "has": {
+            "user": {
+              "name": "Анна"
+            }
+          },
+          "save": {
+            "id": "user.id"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "text": "Вместо пароля храните хеш от `bcrypt`",
+    "hint": "Импорт: `import bcrypt from 'bcryptjs'`.",
+    "check": {
+      "type": "code",
+      "path": "server/auth/routes.ts",
+      "has": "bcrypt\\.hash\\("
+    }
+  }
+]

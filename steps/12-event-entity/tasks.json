@@ -1,0 +1,32 @@
+[
+  {
+    "text": "Опишите класс `Event` со связью `owner`",
+    "hint": "`ManyToOne` берём из `typeorm`. Остальные поля — как в `User`, меняется только `type`.",
+    "check": {
+      "type": "code",
+      "path": "server/entities/Event.ts",
+      "has": "@Entity\\(\\s*['\"]events['\"].*@ManyToOne\\(.*ownerId"
+    }
+  },
+  {
+    "text": "Добавьте `Event` в `entities` и создайте репозиторий `events`",
+    "hint": "Обе правки в `server/db.ts`.",
+    "check": {
+      "type": "code",
+      "path": "server/db.ts",
+      "has": "entities:\\s*\\[[^\\]]*\\bEvent\\b.*export const events = db\\.getRepository\\(Event\\)"
+    }
+  },
+  {
+    "text": "Сервер после этого запускается",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "url": "/api/health",
+          "status": 200
+        }
+      ]
+    }
+  }
+]

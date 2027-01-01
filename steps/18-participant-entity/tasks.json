@@ -1,0 +1,32 @@
+[
+  {
+    "text": "Опишите класс `Participant` с ключом из двух столбцов",
+    "hint": "Импорты: `Entity`, `ManyToOne`, `PrimaryColumn` из `typeorm`, плюс классы `Event` и `User`.",
+    "check": {
+      "type": "code",
+      "path": "server/entities/Participant.ts",
+      "has": "@Entity\\(\\s*['\"]participants['\"].*@PrimaryColumn\\(.*@PrimaryColumn\\("
+    }
+  },
+  {
+    "text": "Добавьте его в `entities` и создайте репозиторий `participants`",
+    "hint": "Обе правки в `server/db.ts`, по образцу `Event`.",
+    "check": {
+      "type": "code",
+      "path": "server/db.ts",
+      "has": "entities:\\s*\\[[^\\]]*\\bParticipant\\b.*export const participants = db\\.getRepository\\(Participant\\)"
+    }
+  },
+  {
+    "text": "Сервер после этого запускается",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "url": "/api/health",
+          "status": 200
+        }
+      ]
+    }
+  }
+]

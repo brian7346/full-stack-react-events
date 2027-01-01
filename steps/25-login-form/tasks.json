@@ -1,0 +1,37 @@
+[
+  {
+    "text": "Соберите форму с почтой и паролем и ошибками «Введите почту» и «Введите пароль»",
+    "hint": "`Form`, `Input` и `Button` берём из `antd`. У кнопки обязательно `htmlType=\"submit\"`, иначе форма не отправится.",
+    "check": {
+      "type": "page",
+      "path": "/login",
+      "acts": [
+        {
+          "see": "#email"
+        },
+        {
+          "see": "#password"
+        },
+        {
+          "click": "main button[type=submit]"
+        },
+        {
+          "see": "main",
+          "text": "Введите почту"
+        },
+        {
+          "see": "main",
+          "text": "Введите пароль"
+        },
+        {
+          "fill": "#email",
+          "value": "anna@test.ru"
+        },
+        {
+          "gone": "main form",
+          "text": "Введите почту"
+        }
+      ]
+    }
+  }
+]

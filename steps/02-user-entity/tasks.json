@@ -1,0 +1,20 @@
+[
+  {
+    "text": "Опишите класс `User` с таблицей `users` в `server/entities/User.ts`",
+    "hint": "Возьмите `Book` за образец. Над классом стоит `@Entity('users')`, перед `class` нужен `export`.",
+    "check": {
+      "type": "code",
+      "path": "server/entities/User.ts",
+      "has": "@Entity\\(\\s*['\"]users['\"].*export class User\\b.*passwordHash"
+    }
+  },
+  {
+    "text": "Не дайте двум людям взять одну почту",
+    "hint": "У столбца `email` добавьте `unique: true`.",
+    "check": {
+      "type": "code",
+      "path": "server/entities/User.ts",
+      "has": "@Column\\(\\{[^}]*unique:\\s*true[^}]*\\}\\)\\s*email"
+    }
+  }
+]

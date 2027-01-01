@@ -1,0 +1,147 @@
+[
+  {
+    "text": "На повторную запись отвечайте 409 «Вы уже участвуете»",
+    "hint": "Проверка стоит до `insert`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ao-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 1
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "ag-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "guest": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{guest}}",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{guest}}",
+          "status": 409,
+          "has": {
+            "message": "Вы уже участвуете"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "text": "Если мест не осталось, отвечайте 409 «Свободных мест нет»",
+    "hint": "Мест нет, когда записанных столько же, сколько мест, или больше: `>=`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "fo-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "owner": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events",
+          "token": "{{owner}}",
+          "body": {
+            "title": "Встреча {{rand}}",
+            "description": "Поговорим о React",
+            "address": "Казань, Баумана, 1",
+            "startsAt": "2030-05-20T16:00:00.000Z",
+            "capacity": 1
+          },
+          "status": 201,
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "f1-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "first": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "f2-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "second": "token"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{first}}",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "url": "/api/events/{{id}}/join",
+          "token": "{{second}}",
+          "status": 409,
+          "has": {
+            "message": "Свободных мест нет"
+          }
+        }
+      ]
+    }
+  }
+]

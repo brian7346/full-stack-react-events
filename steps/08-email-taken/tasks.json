@@ -1,0 +1,37 @@
+[
+  {
+    "text": "На занятую почту отвечайте 409 «Эта почта уже занята»",
+    "hint": "`HttpError` лежит на уровень выше: `../http-error`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "two-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "id": "user.id"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "two-{{rand}}@test.ru",
+            "name": "Пётр",
+            "password": "secret-123"
+          },
+          "status": 409,
+          "has": {
+            "message": "Эта почта уже занята"
+          }
+        }
+      ]
+    }
+  }
+]

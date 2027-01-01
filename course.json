@@ -1,0 +1,19 @@
+{
+  "kind": "Фуллстек",
+  "title": "Приложение «События»",
+  "blurb": "Люди создают события и записываются на чужие. Сервер следит, кто хозяин и остались ли места.",
+  "level": "middle",
+  "stack": [
+    "React 19",
+    "TypeScript",
+    "Ant Design",
+    "Zustand",
+    "Fastify",
+    "TypeORM",
+    "PostgreSQL",
+    "Zod"
+  ],
+  "minutes": 360,
+  "run": "npm run dev",
+  "port": 3000
+}

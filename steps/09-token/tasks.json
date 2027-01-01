@@ -1,0 +1,24 @@
+[
+  {
+    "text": "Верните при регистрации `{ user, token }`",
+    "hint": "В маршруте теперь достаточно `send(answer(user))`.",
+    "check": {
+      "type": "http",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "email": "tok-{{rand}}@test.ru",
+            "name": "Анна",
+            "password": "secret-123"
+          },
+          "status": 201,
+          "save": {
+            "token": "token"
+          }
+        }
+      ]
+    }
+  }
+]
