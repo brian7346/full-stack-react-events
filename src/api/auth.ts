@@ -16,6 +16,11 @@ export interface LoginInput {
   password: string;
 }
 
+export interface RegisterInput extends LoginInput {
+  name: string;
+}
+
 export const authApi = {
   login: (data: LoginInput) => request<AuthAnswer>('/auth/login', 'POST', data),
+  register: (data: RegisterInput) => request<AuthAnswer>('/auth/register', 'POST', data),
 };

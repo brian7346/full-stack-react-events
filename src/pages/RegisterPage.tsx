@@ -1,8 +1,19 @@
-import { Button, Form, Input, Typography } from 'antd';
-import { Link } from 'react-router-dom';
+import { Alert, Button, Form, Input, Typography } from 'antd';
+import { Link, useNavigate } from 'react-router-dom';
+import type { RegisterInput } from '../api/auth';
+import { useAction } from '../hooks/useAction';
+import { useAuth } from '../stores/auth';
 
 export function RegisterPage() {
-  const submit = (data: { name: string; email: string; password: string }) => console.log(data);
+  const navigate = useNavigate();
+  const register = useAuth((state) => state.register);
+  const { run, busy, error } = useAction();
+
+  const submit = (data: RegisterInput) =>
+    run(async () => {
+      await register(data);
+      navigate('/');
+    });
 
   return (
     <>
@@ -29,10 +40,11 @@ export function RegisterPage() {
         >
           <Input.Password />
         </Form.Item>
-        <Button type="primary" htmlType="submit">
+        <Button type="primary" htmlType="submit" loading={busy}>
           Создать аккаунт
         </Button>
       </Form>
+      {error && <Alert type="error" title={error} />}
       <p>
         Уже есть аккаунт? <Link to="/login">Войти</Link>
       </p>
