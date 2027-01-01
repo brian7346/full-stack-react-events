@@ -4,6 +4,7 @@ import { ZodError } from 'zod';
 import { authRoutes } from './auth/routes';
 import { db, users } from './db';
 import { eventRoutes } from './events/routes';
+import { participantRoutes } from './participants/routes';
 
 export async function createApp() {
   await db.initialize();
@@ -32,6 +33,7 @@ export async function createApp() {
   });
   await app.register(authRoutes, { prefix: '/api/auth' });
   await app.register(eventRoutes, { prefix: '/api/events' });
+  await app.register(participantRoutes, { prefix: '/api' });
 
   return app;
 }
