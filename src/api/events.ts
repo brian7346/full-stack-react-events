@@ -19,5 +19,6 @@ export const eventsApi = {
   joined: () => request<EventItem[]>('/me/events'),
   join: (id: number) => request(`/events/${id}/join`, 'POST'),
   leave: (id: number) => request(`/events/${id}/join`, 'DELETE'),
+  edit: (id: number, data: EventInput) => request(`/events/${id}`, 'PATCH', data),
   remove: (id: number) => request(`/events/${id}`, 'DELETE'),
 };

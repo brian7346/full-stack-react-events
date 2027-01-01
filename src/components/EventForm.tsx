@@ -9,14 +9,15 @@ export interface EventFormData {
 }
 
 interface Props {
+  event?: EventFormData;
   busy: boolean;
   onSubmit: (data: EventFormData) => void;
 }
 
 /** Собирает данные события. Что с ними делать, решает страница. */
-export function EventForm({ busy, onSubmit }: Props) {
+export function EventForm({ event, busy, onSubmit }: Props) {
   return (
-    <Form layout="vertical" onFinish={onSubmit}>
+    <Form layout="vertical" initialValues={event} onFinish={onSubmit}>
       <Form.Item
         name="title"
         label="Название"
