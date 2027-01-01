@@ -10,6 +10,9 @@ export interface EventItem {
   ownerId: number;
 }
 
+export type EventInput = Omit<EventItem, 'id' | 'ownerId'>;
+
 export const eventsApi = {
   list: () => request<EventItem[]>('/events'),
+  add: (data: EventInput) => request<EventItem>('/events', 'POST', data),
 };
