@@ -7,3 +7,10 @@ export async function findEvent(id: string) {
   if (!event) throw new HttpError(404, 'Такого события нет');
   return event;
 }
+
+/** Менять событие может только тот, кто его создал. */
+export async function findOwnEvent(id: string, userId: number) {
+  const event = await findEvent(id);
+  if (event.ownerId !== userId) throw new HttpError(403, 'Это событие создали не вы');
+  return event;
+}
