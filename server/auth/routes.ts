@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import type { FastifyInstance } from 'fastify';
 import { users } from '../db';
 import type { User } from '../entities/User';
+import { HttpError } from '../http-error';
 import { registerSchema } from './schemas';
 
 // Что можно показать наружу. Хеша пароля здесь нет.
@@ -10,6 +11,10 @@ const toPublic = ({ id, email, name }: User) => ({ id, email, name });
 export async function authRoutes(app: FastifyInstance) {
   app.post('/register', async (request, reply) => {
     const { email, name, password } = registerSchema.parse(request.body);
+
+    if (await users.findOneBy({ email })) {
+      throw new HttpError(409, 'Эта почта уже занята');
+    }
 
     const passwordHash = await bcrypt.hash(password, 8);
     const user = await users.save({ email, name, passwordHash });
