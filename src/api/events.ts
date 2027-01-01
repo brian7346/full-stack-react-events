@@ -14,5 +14,6 @@ export type EventInput = Omit<EventItem, 'id' | 'ownerId'>;
 
 export const eventsApi = {
   list: () => request<EventItem[]>('/events'),
+  one: (id: string) => request<EventItem>(`/events/${id}`),
   add: (data: EventInput) => request<EventItem>('/events', 'POST', data),
 };
