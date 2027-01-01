@@ -23,4 +23,5 @@ export interface RegisterInput extends LoginInput {
 export const authApi = {
   login: (data: LoginInput) => request<AuthAnswer>('/auth/login', 'POST', data),
   register: (data: RegisterInput) => request<AuthAnswer>('/auth/register', 'POST', data),
+  me: () => request<{ user: User }>('/auth/me'),
 };
