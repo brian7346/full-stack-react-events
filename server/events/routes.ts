@@ -1,7 +1,10 @@
 import type { FastifyInstance } from 'fastify';
 import { guard } from '../auth/guard';
 import { events } from '../db';
+import { findEvent } from './find';
 import { eventSchema } from './schemas';
+
+type WithId = { Params: { id: string } };
 
 export async function eventRoutes(app: FastifyInstance) {
   // Охрана на все маршруты этого файла.
@@ -9,6 +12,10 @@ export async function eventRoutes(app: FastifyInstance) {
 
   app.get('/', async () => {
     return events.find({ order: { startsAt: 'ASC' } });
+  });
+
+  app.get<WithId>('/:id', async (request) => {
+    return findEvent(request.params.id);
   });
 
   app.post('/', async (request, reply) => {
