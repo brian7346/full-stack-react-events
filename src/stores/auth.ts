@@ -9,6 +9,8 @@ import {
 
 interface AuthState {
   user: User | null;
+  /** false — ещё не знаем, вошёл ли человек. */
+  ready: boolean;
   login: (data: LoginInput) => Promise<void>;
   register: (data: RegisterInput) => Promise<void>;
   restore: () => Promise<void>;
@@ -22,6 +24,7 @@ export const useAuth = create<AuthState>((set) => {
 
   return {
     user: null,
+    ready: false,
     login: async (data) => enter(await authApi.login(data)),
     register: async (data) => enter(await authApi.register(data)),
     restore: async () => {
@@ -30,6 +33,8 @@ export const useAuth = create<AuthState>((set) => {
       } catch {
         // Токен устарел: пусть человек войдёт заново.
         localStorage.removeItem('token');
+      } finally {
+        set({ ready: true });
       }
     },
   };
