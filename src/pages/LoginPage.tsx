@@ -1,14 +1,17 @@
-import { Button, Form, Input, Typography } from 'antd';
+import { Alert, Button, Form, Input, Typography } from 'antd';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi, type LoginInput } from '../api/auth';
+import { useAction } from '../hooks/useAction';
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const { run, busy, error } = useAction();
 
-  const submit = async (data: LoginInput) => {
-    await authApi.login(data);
-    navigate('/');
-  };
+  const submit = (data: LoginInput) =>
+    run(async () => {
+      await authApi.login(data);
+      navigate('/');
+    });
 
   return (
     <>
@@ -28,10 +31,11 @@ export function LoginPage() {
         >
           <Input.Password />
         </Form.Item>
-        <Button type="primary" htmlType="submit">
+        <Button type="primary" htmlType="submit" loading={busy}>
           Войти
         </Button>
       </Form>
+      {error && <Alert type="error" title={error} />}
       <p>
         Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
       </p>
