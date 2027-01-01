@@ -1,3 +1,4 @@
+import jwt from '@fastify/jwt';
 import Fastify from 'fastify';
 import { ZodError } from 'zod';
 import { authRoutes } from './auth/routes';
@@ -24,6 +25,10 @@ export async function createApp() {
     return { ok: true, users: await users.count() };
   });
 
+  // На настоящем сервере секрет приходит из окружения и нигде больше не лежит.
+  await app.register(jwt, {
+    secret: process.env.JWT_SECRET ?? 'dev-secret-only-for-learning',
+  });
   await app.register(authRoutes, { prefix: '/api/auth' });
 
   return app;

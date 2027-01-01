@@ -9,6 +9,11 @@ import { registerSchema } from './schemas';
 const toPublic = ({ id, email, name }: User) => ({ id, email, name });
 
 export async function authRoutes(app: FastifyInstance) {
+  const answer = (user: User) => ({
+    user: toPublic(user),
+    token: app.jwt.sign({ id: user.id }, { expiresIn: '30d' }),
+  });
+
   app.post('/register', async (request, reply) => {
     const { email, name, password } = registerSchema.parse(request.body);
 
@@ -18,6 +23,6 @@ export async function authRoutes(app: FastifyInstance) {
 
     const passwordHash = await bcrypt.hash(password, 8);
     const user = await users.save({ email, name, passwordHash });
-    return reply.code(201).send({ user: toPublic(user) });
+    return reply.code(201).send(answer(user));
   });
 }
