@@ -11,6 +11,7 @@ export function AppLayout() {
         <Link to="/">События</Link>
         {user ? (
           <Space>
+            <Link to="/my">Мои события</Link>
             {user.name}
             <Button onClick={logout}>Выйти</Button>
           </Space>

@@ -7,6 +7,7 @@ import { EditEventPage } from './pages/EditEventPage';
 import { EventPage } from './pages/EventPage';
 import { EventsPage } from './pages/EventsPage';
 import { LoginPage } from './pages/LoginPage';
+import { MyEventsPage } from './pages/MyEventsPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { useAuth } from './stores/auth';
 
@@ -25,6 +26,7 @@ export function App() {
             <Route path="/events/new" element={<AddEventPage />} />
             <Route path="/events/:id" element={<EventPage />} />
             <Route path="/events/:id/edit" element={<EditEventPage />} />
+            <Route path="/my" element={<MyEventsPage />} />
           </Route>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
