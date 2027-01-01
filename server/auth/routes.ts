@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import { users } from '../db';
 import type { User } from '../entities/User';
 import { HttpError } from '../http-error';
+import { guard } from './guard';
 import { loginSchema, registerSchema } from './schemas';
 
 // Что можно показать наружу. Хеша пароля здесь нет.
@@ -34,5 +35,11 @@ export async function authRoutes(app: FastifyInstance) {
       throw new HttpError(401, 'Неверная почта или пароль');
     }
     return answer(user);
+  });
+
+  app.get('/me', { preHandler: guard }, async (request) => {
+    const user = await users.findOneBy({ id: request.user.id });
+    if (!user) throw new HttpError(401, 'Нужно войти');
+    return { user: toPublic(user) };
   });
 }
