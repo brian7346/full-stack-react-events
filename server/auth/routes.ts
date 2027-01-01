@@ -3,7 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import { users } from '../db';
 import type { User } from '../entities/User';
 import { HttpError } from '../http-error';
-import { registerSchema } from './schemas';
+import { loginSchema, registerSchema } from './schemas';
 
 // Что можно показать наружу. Хеша пароля здесь нет.
 const toPublic = ({ id, email, name }: User) => ({ id, email, name });
@@ -24,5 +24,15 @@ export async function authRoutes(app: FastifyInstance) {
     const passwordHash = await bcrypt.hash(password, 8);
     const user = await users.save({ email, name, passwordHash });
     return reply.code(201).send(answer(user));
+  });
+
+  app.post('/login', async (request) => {
+    const { email, password } = loginSchema.parse(request.body);
+
+    const user = await users.findOneBy({ email });
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      throw new HttpError(401, 'Неверная почта или пароль');
+    }
+    return answer(user);
   });
 }
