@@ -1,8 +1,16 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { EventsPage } from './pages/EventsPage';
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
+
 export function App() {
   return (
-    <main className="page">
-      <h1>События</h1>
-      <p>Интерфейс появится, когда будет готов сервер.</p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<EventsPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
