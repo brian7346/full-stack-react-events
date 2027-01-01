@@ -30,4 +30,13 @@ export async function participantRoutes(app: FastifyInstance) {
     await participants.delete({ eventId: event.id, userId: request.user.id });
     return reply.code(204).send();
   });
+
+  app.get('/me/events', async (request) => {
+    const rows = await participants.find({
+      where: { userId: request.user.id },
+      relations: { event: true },
+      order: { event: { startsAt: 'ASC' } },
+    });
+    return rows.map((row) => row.event);
+  });
 }
