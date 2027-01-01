@@ -24,4 +24,10 @@ export async function participantRoutes(app: FastifyInstance) {
     await participants.insert({ eventId: event.id, userId });
     return reply.code(201).send({ message: 'Вы участвуете' });
   });
+
+  app.delete<WithId>('/events/:id/join', async (request, reply) => {
+    const event = await findEvent(request.params.id);
+    await participants.delete({ eventId: event.id, userId: request.user.id });
+    return reply.code(204).send();
+  });
 }
